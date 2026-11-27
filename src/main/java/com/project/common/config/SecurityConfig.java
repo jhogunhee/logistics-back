@@ -67,7 +67,7 @@ public class SecurityConfig {
                 auth.requestMatchers(HttpMethod.POST, "/auth/scan-login").permitAll();
                 // /health는 로그인 전에 불린다 — 프론트의 기동 대기 게이트와 슬립 방지 크론이 쓴다.
                 // 메서드를 걸지 않는 이유는 크론의 HEAD가 GET 매처에 안 걸려 denyAll까지 흘러서다
-                auth.requestMatchers("/health").permitAll();
+                auth.requestMatchers("/health", "/health/db").permitAll();
                 // 사용자 목록은 조회도 관리자만이라 GET 규칙보다 앞에 둔다
                 auth.requestMatchers("/master/usrs/**").hasRole("ADMR");
                 // 작업자 실적도 조회부터 좁힌다 — 개인별 생산성이라 조회 역할에까지 열지 않는다.

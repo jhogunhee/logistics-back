@@ -122,7 +122,7 @@ npx wrangler pages deploy dist --project-name wareflow-aws
 
 ## 스모크 테스트
 
-`/health`는 DB를 보지 않는다. 데이터소스가 깨져 있어도 204를 준다. 그래서 로그인과 목록 조회까지 확인한다.
+`/health`는 DB를 보지 않는다. 데이터소스가 깨져 있어도 204를 준다. DB 연결은 `/health/db`가 본다(안 되면 503). 세션과 쿠키는 둘 다 보지 않으므로 로그인과 목록 조회까지 확인한다.
 
 ```bash
 CF=$(cd persistent && terraform output -raw cloudfront_domain_name)

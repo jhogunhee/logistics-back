@@ -34,4 +34,5 @@ CF_DOMAIN="$(terraform output -raw cloudfront_domain_name)"
 echo
 echo "완료. 스모크 테스트:"
 echo "  curl -i https://${CF_DOMAIN}/health          # 204"
+echo "  curl -i https://${CF_DOMAIN}/health/db       # 204"
 echo "  로그인 + 목록 조회 1건까지 확인할 것 (/health는 DB를 보지 않는다)"
